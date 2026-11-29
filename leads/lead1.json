@@ -1,0 +1,14 @@
+{
+  "id": "lead1",
+  "file": "lead1.webp",
+  "prompt": "Photorealistic news photograph, shot on a 35mm camera: a long queue of voters outside a polling station in a sunny Madrid plaza on a Sunday morning, people of all ages holding ballot papers, a Spanish flag hanging from a balcony, warm morning light, candid documentary style, no readable text or signs",
+  "ai_illustration": true,
+  "photorealistic": true,
+  "verified_photorealistic": true,
+  "label": "PHOTO: AI ILLUSTRATION",
+  "headline": "SPAIN VOTES IN SNAP POLL AS RIGHT EYES POWER",
+  "region": "Madrid, Spain",
+  "source": "Reuters / AP",
+  "lat": 40.42,
+  "lon": -3.7
+}

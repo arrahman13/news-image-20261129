@@ -1,0 +1,14 @@
+{
+  "id": "lead2",
+  "file": "lead2.webp",
+  "prompt": "Photorealistic news photograph: a large oil tanker burning in the Strait of Hormuz at dusk, thick black smoke rising, orange flames along the hull, tugboats spraying arcs of water, dark sea, dramatic documentary photojournalism, no readable text",
+  "ai_illustration": true,
+  "photorealistic": true,
+  "verified_photorealistic": true,
+  "label": "PHOTO: AI ILLUSTRATION",
+  "headline": "TANKER BURNS AFTER MINE STRIKE IN HORMUZ",
+  "region": "Strait of Hormuz",
+  "source": "Reuters / UKMTO",
+  "lat": 26.5,
+  "lon": 56.5
+}

@@ -1,0 +1,14 @@
+{
+  "id": "small12",
+  "file": "small12.webp",
+  "prompt": "Photorealistic news photograph: a nurse in a bright Ugandan health clinic preparing a vaccine vial at a table, a medical refrigerator and supplies behind her, a patient waiting nearby, daylight through windows, documentary photojournalism, no readable text",
+  "ai_illustration": true,
+  "photorealistic": true,
+  "verified_photorealistic": true,
+  "label": "PHOTO: AI ILLUSTRATION",
+  "headline": "UGANDA STARTS FIRST MRNA EBOLA VACCINE TRIAL",
+  "region": "Kampala",
+  "lat": 0.35,
+  "lon": 32.58,
+  "source": "Reuters / AP / AFP"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "small6",
+  "file": "small6.webp",
+  "prompt": "Photorealistic news photograph: Ukrainian air-defence missile streaking into the night sky over Kyiv, searchlights sweeping dark clouds, city lights below, power station silhouette, dramatic documentary photojournalism, no readable text",
+  "ai_illustration": true,
+  "photorealistic": true,
+  "verified_photorealistic": true,
+  "label": "PHOTO: AI ILLUSTRATION",
+  "headline": "KYIV BRACES AS GRID ATTACK LOOMS",
+  "region": "Kyiv",
+  "lat": 50.45,
+  "lon": 30.52,
+  "source": "Reuters / AP / AFP"
+}

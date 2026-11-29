@@ -1,0 +1,14 @@
+{
+  "id": "small10",
+  "file": "small10.webp",
+  "prompt": "Photorealistic news photograph: a flooded street in Piura, Peru, residents wading through brown waist-deep water carrying belongings, houses half-submerged, overcast sky, rescue boat in the background, documentary photojournalism, no readable text",
+  "ai_illustration": true,
+  "photorealistic": true,
+  "verified_photorealistic": true,
+  "label": "PHOTO: AI ILLUSTRATION",
+  "headline": "EL NINO FLOODS SWAMP PERU AND ECUADOR",
+  "region": "Piura, Peru",
+  "lat": -5.19,
+  "lon": -80.63,
+  "source": "Reuters / AP / AFP"
+}

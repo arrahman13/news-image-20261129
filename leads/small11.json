@@ -1,0 +1,14 @@
+{
+  "id": "small11",
+  "file": "small11.webp",
+  "prompt": "Photorealistic news photograph: a cracked asphalt street in Los Angeles after an earthquake, a toppled streetlight, shaken shopfronts with fallen goods, residents standing outside looking at the damage, daylight, documentary photojournalism, no readable text",
+  "ai_illustration": true,
+  "photorealistic": true,
+  "verified_photorealistic": true,
+  "label": "PHOTO: AI ILLUSTRATION",
+  "headline": "QUAKE SHAKES LOS ANGELES",
+  "region": "Los Angeles",
+  "lat": 34.05,
+  "lon": -118.24,
+  "source": "Reuters / AP / AFP"
+}
