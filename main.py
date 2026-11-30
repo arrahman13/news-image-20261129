@@ -53,10 +53,15 @@ def main():
     except OSError as exc:
         print(f"cannot write entry.png to {out_dir}: {exc}", file=sys.stderr)
         return 1
+    if os.path.getsize(target) != os.path.getsize(source):
+        print(f"copied entry.png size {os.path.getsize(target)} does not "
+              f"match source size {os.path.getsize(source)}", file=sys.stderr)
+        return 1
     if sha256_of(target) != EXPECTED_SHA256:
         print("copied entry.png failed its SHA-256 check", file=sys.stderr)
         return 1
-    print(f"wrote {target} ({os.path.getsize(target)} bytes)")
+    print(f"wrote {target} ({os.path.getsize(target)} bytes, "
+          f"sha256 {EXPECTED_SHA256})")
     return 0
 
 
