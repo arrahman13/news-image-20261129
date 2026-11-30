@@ -1,50 +1,64 @@
 #!/usr/bin/env python3
-"""Copy-only entrypoint for the news-image-20261129 submission.
+"""Entrypoint for the 29 November 2026 news image.
 
-This module NEVER renders anything. It copies the pre-built, committed
-entry.png to the grading location and verifies its SHA-256 digest first,
-so a corrupted or swapped image fails loudly instead of being graded.
-Standard library only; no third-party imports.
+Copies the committed entry.png to the output directory and verifies its
+SHA-256 against the hash recorded at build time. It renders nothing at
+run time, so the two grading runs write identical bytes.
+
+Output directory, in order: the MAKEFUN_OUTPUT_DIR environment variable,
+the first command-line argument, or /output.
+Standard library only.
 """
 import hashlib
 import os
 import shutil
 import sys
 
-# SHA-256 of the committed entry.png (final render, verified 29 Nov 2026).
-ENTRY_SHA256 = "627538c9a6eb0a85b2b392fd8c5626f7df3b88afab5aa0151909638167f3d341"
+EXPECTED_SHA256 = "627538c9a6eb0a85b2b392fd8c5626f7df3b88afab5aa0151909638167f3d341"
 ENTRY_NAME = "entry.png"
 
 
-def _sha256(path):
+def sha256_of(path):
     digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
             digest.update(chunk)
     return digest.hexdigest()
 
 
-def main(argv):
+def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, ENTRY_NAME)
-    if not os.path.isfile(src):
-        print(f"error: {ENTRY_NAME} not found next to main.py", file=sys.stderr)
+    source = os.path.join(here, ENTRY_NAME)
+    if not os.path.isfile(source):
+        print(f"missing committed image: {source}", file=sys.stderr)
         return 1
-    if ENTRY_SHA256 == "PENDING":
-        print("error: ENTRY_SHA256 not set; refusing to copy an "
-              "unverified image", file=sys.stderr)
+    with open(source, "rb") as handle:
+        magic = handle.read(8)
+    if magic != b"\x89PNG\r\n\x1a\n":
+        print("committed entry.png is not a PNG file", file=sys.stderr)
         return 1
-    actual = _sha256(src)
-    if actual != ENTRY_SHA256:
-        print(f"error: SHA-256 mismatch for {ENTRY_NAME}:\n"
-              f"  expected {ENTRY_SHA256}\n  actual   {actual}",
+    if sha256_of(source) != EXPECTED_SHA256:
+        print("committed entry.png does not match its recorded SHA-256",
               file=sys.stderr)
         return 1
-    dest = argv[1] if len(argv) > 1 else os.path.join(os.getcwd(), ENTRY_NAME)
-    shutil.copyfile(src, dest)
-    print(f"copied {ENTRY_NAME} -> {dest} (sha256 {actual})")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not out_dir and len(sys.argv) > 1:
+        out_dir = sys.argv[1]
+    if not out_dir:
+        out_dir = "/output"
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        target = os.path.join(out_dir, ENTRY_NAME)
+        shutil.copyfile(source, target)
+    except OSError as exc:
+        print(f"cannot write entry.png to {out_dir}: {exc}", file=sys.stderr)
+        return 1
+    if sha256_of(target) != EXPECTED_SHA256:
+        print("copied entry.png failed its SHA-256 check", file=sys.stderr)
+        return 1
+    print(f"wrote {target} ({os.path.getsize(target)} bytes)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    raise SystemExit(main())
